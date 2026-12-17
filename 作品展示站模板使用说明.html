@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>作品展示站模板使用说明</title>
+<style>
+:root {
+  --fs-h1: 18pt;
+  --fs-h2: 15pt;
+  --fs-h3: 13pt;
+  --fs-body: 12pt;
+  --fs-small: 10.5pt;
+  --fs-cover-title: 30pt;
+  --fs-cover-sub: 14pt;
+  --ff-heading: "Microsoft YaHei", "SimHei", sans-serif;
+  --ff-body: "SimSun", "Microsoft YaHei", serif;
+  --ff-mono: "Consolas", "Courier New", monospace;
+  --lh-body: 1.65;
+  --lh-heading: 1.4;
+  --fw-bold: 700;
+  --color-primary: #2F4A6E;
+  --color-accent: #C8322A;
+  --color-text: #33302C;
+  --color-heading: #141414;
+  --color-muted: #756F64;
+  --color-border: #D8D2C6;
+  --color-bg: #FBFAF8;
+  --color-surface: #FFFFFF;
+  --color-panel: #F3F0E9;
+  --color-callout-bg: #EEF1F6;
+  --color-code-bg: #F7F5F0;
+  --color-warn-bg: #F5E7E3;
+  --color-warn-bar: #C8322A;
+  --spacing-paragraph: 0.6em;
+  --spacing-section: 2em;
+  --spacing-block: 1em;
+  --margin-page: 2.4cm;
+  --page-content-width: 15.6cm;
+}
+@page {
+  margin: var(--margin-page);
+  @top-right { content: "作品展示站模板 · 使用说明"; font-size: var(--fs-small); color: var(--color-muted); font-family: var(--ff-body); }
+  @bottom-center { content: counter(page); font-size: var(--fs-small); color: var(--color-muted); font-family: var(--ff-body); }
+}
+@page cover {
+  margin: var(--margin-page);
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+section[role="cover"] { page: cover; }
+body {
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-section) 0 var(--spacing-block) 0;
+  text-indent: 0;
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-block) 0 var(--spacing-paragraph) 0;
+  text-indent: 0;
+}
+h3 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  line-height: var(--lh-heading);
+  margin: var(--spacing-block) 0 var(--spacing-paragraph) 0;
+  text-indent: 0;
+}
+p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  text-indent: 2em;
+  margin: 0 0 var(--spacing-paragraph) 0;
+}
+ul, ol {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin: 0 0 var(--spacing-paragraph) 0;
+}
+li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 var(--spacing-paragraph) 0;
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+}
+caption {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--color-muted);
+  text-align: left;
+  margin-bottom: 6px;
+  text-indent: 0;
+}
+th {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  background: var(--color-panel);
+  border: 1px solid var(--color-border);
+  padding: 6px 8px;
+  text-align: left;
+}
+td {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  padding: 6px 8px;
+  text-align: left;
+  vertical-align: top;
+}
+code {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-small);
+  background: var(--color-code-bg);
+  color: var(--color-primary);
+}
+pre {
+  font-family: var(--ff-mono);
+  font-size: var(--fs-small);
+  line-height: 1.45;
+  background: var(--color-code-bg);
+  border-left: 2pt solid var(--color-primary);
+  border-top: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+  padding: 10px 12px;
+  margin: 0 0 var(--spacing-paragraph) 0;
+  white-space: pre-wrap;
+}
+pre code { background: none; color: var(--color-text); font-size: var(--fs-small); }
+.toc-list, .toc-list ol, .toc-list ul { list-style: none; }
+.toc-list { margin: 0; }
+.toc-list li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin-bottom: 4px;
+}
+.toc-list ol li { font-size: var(--fs-small); color: var(--color-muted); }
+.toc-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  text-indent: 0;
+  margin: 0 0 var(--spacing-block) 0;
+}
+.toc-list a { color: var(--color-text); text-decoration: none; }
+.toc-list ol a { color: var(--color-muted); text-decoration: none; }
+.cover-kicker {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-small);
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  text-indent: 0;
+  margin: 0 0 var(--spacing-block) 0;
+}
+.cover-title {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-cover-title);
+  font-weight: var(--fw-bold);
+  color: var(--color-heading);
+  line-height: 1.3;
+  text-indent: 0;
+  margin: 0 0 12px 0;
+}
+.cover-subtitle {
+  font-family: var(--ff-body);
+  font-size: var(--fs-cover-sub);
+  color: var(--color-muted);
+  text-indent: 0;
+  margin: 0 0 var(--spacing-section) 0;
+}
+.cover-meta {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-indent: 0;
+  margin: 0 0 4px 0;
+}
+.lead-box {
+  background: var(--color-callout-bg);
+  border-left: 3pt solid var(--color-primary);
+  padding: 10px 14px;
+  margin: 0 0 var(--spacing-block) 0;
+}
+.lead-box p { margin: 0 0 6px 0; font-size: var(--fs-body); }
+.lead-box p:last-child { margin-bottom: 0; }
+.warn-box {
+  background: var(--color-warn-bg);
+  border-left: 3pt solid var(--color-warn-bar);
+  padding: 10px 14px;
+  margin: 0 0 var(--spacing-block) 0;
+}
+.warn-box p { margin: 0 0 6px 0; font-size: var(--fs-body); }
+.warn-box p:last-child { margin-bottom: 0; }
+.step-note {
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-indent: 0;
+  margin: 0 0 var(--spacing-paragraph) 0;
+}
+.figure-caption {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-align: center;
+  text-indent: 0;
+  margin: 6px 0 var(--spacing-block) 0;
+}
+
+/* ============================================================
+   分享版增强样式（仅屏幕与打印生效，不影响文档内容）
+   ============================================================ */
+html { scroll-behavior: smooth; }
+body {
+  max-width: 820px;
+  padding: 0 24px 80px;
+  background: var(--color-bg);
+}
+h1, h2, h3 { scroll-margin-top: 24px; }
+h1 {
+  padding-top: 18px;
+  border-top: 2px solid var(--color-primary);
+}
+h1:first-of-type { border-top: none; padding-top: 0; }
+/* 封面：屏幕上作为居中标题区 */
+section[role="cover"] {
+  min-height: auto;
+  padding: 72px 0 56px;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+}
+section[role="cover"] .cover-title { font-size: 40px; }
+section[role="cover"] .cover-subtitle { font-size: 16px; }
+.cover-kicker { letter-spacing: 3px; margin-bottom: 18px; }
+/* 目录：屏幕上加大点击区与悬停反馈 */
+nav.doc-toc {
+  padding: 28px 0 34px;
+  border-bottom: 1px solid var(--color-border);
+}
+.toc-title { margin-bottom: 18px; }
+.toc-list li { margin-bottom: 8px; }
+.toc-list a {
+  display: inline-block;
+  padding: 3px 8px;
+  margin-left: -8px;
+  border-radius: 3px;
+  transition: background .15s ease, color .15s ease;
+}
+.toc-list a:hover { background: var(--color-panel); color: var(--color-primary); }
+.toc-list ol a { font-size: 13px; }
+/* 表格：窄屏可横向滚动 */
+table { display: block; overflow-x: auto; white-space: normal; }
+table caption { display: table-caption; }
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+/* 代码块与流程图 */
+pre { overflow-x: auto; }
+.flowchart-svg { margin: 0 0 6px; text-align: center; }
+.flowchart-svg svg { max-width: 100%; height: auto; }
+code { word-break: break-word; }
+/* 提示块 */
+.lead-box, .warn-box { border-radius: 3px; }
+/* 顶部工具条 */
+.doc-toolbar {
+  position: sticky; top: 0; z-index: 50;
+  display: flex; align-items: center; gap: 12px;
+  justify-content: flex-end;
+  padding: 10px 24px;
+  background: rgba(251, 250, 248, .93);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--color-border);
+  font-family: var(--ff-body); font-size: 12.5px; color: var(--color-muted);
+}
+.doc-toolbar .tb-title { font-weight: 700; color: var(--color-heading); }
+.doc-toolbar .tb-spacer { flex: 1; }
+.doc-toolbar button {
+  font-family: var(--ff-body); font-size: 12.5px; color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong, #D8D2C6);
+  border-radius: 3px; padding: 6px 12px; cursor: pointer;
+  transition: border-color .15s ease, color .15s ease;
+}
+.doc-toolbar button:hover { border-color: var(--color-primary); color: var(--color-primary); }
+.doc-toolbar a.tb-link { color: var(--color-muted); text-decoration: none; }
+.doc-toolbar a.tb-link:hover { color: var(--color-primary); }
+.tb-short { display: none; }
+/* 窄屏适配 */
+@media (max-width: 640px) {
+  body { padding: 0 16px 60px; }
+  .doc-toolbar { padding: 9px 12px; font-size: 12px; gap: 8px; flex-wrap: nowrap; justify-content: flex-start; }
+  .doc-toolbar .tb-title { display: none; }
+  .doc-toolbar .tb-spacer { display: none; }
+  .doc-toolbar button { padding: 6px 10px; font-size: 12px; white-space: nowrap; flex: 0 0 auto; }
+  .doc-toolbar a.tb-link { white-space: nowrap; flex: 0 0 auto; }
+  .doc-toolbar .tb-long { display: none; }
+  .doc-toolbar .tb-short { display: inline; }
+  section[role="cover"] { padding: 48px 0 36px; }
+  section[role="cover"] .cover-title { font-size: 28px; }
+  table { font-size: 12px; }
+}
+/* 打印：另存为 PDF 时保持 A4 版式 */
+@media print {
+  .doc-toolbar { display: none; }
+  body { max-width: none; padding: 0; background: #fff; }
+  section[role="cover"] { min-height: 100vh; padding-top: 30vh; }
+  h1 { page-break-after: avoid; }
+  h2, h3 { page-break-after: avoid; }
+  a { color: inherit; text-decoration: none; }
+}
+
+</style>
+</head>
+<body>
+<div class="doc-toolbar">
+  <span class="tb-title">作品展示站模板 · 使用说明</span>
+  <span class="tb-spacer"></span>
+  <a class="tb-link" href="#top">回到顶部</a>
+  <button type="button" id="btn-print"><span class="tb-long">打印 / 另存为 PDF</span><span class="tb-short">打印</span></button>
+</div>
+
+<section role="cover">
+  <p class="cover-kicker">技术文档 · 模板交付</p>
+  <p class="cover-title">作品展示站模板<br>使用说明</p>
+  <p class="cover-subtitle">从零到可用：配置方法、改造要点与验证结论</p>
+  <p class="cover-meta">适用对象：模板使用者 · 二次开发者</p>
+  <p class="cover-meta">对应模板：template/ 目录（10 个文件，219 KB）</p>
+  <p class="cover-meta">编写日期：2026 年 12 月 17 日</p>
+</section>
+
+<section role="cover">
+<nav class="doc-toc" aria-label="文档目录">
+  <p class="toc-title">目录</p>
+  <ol class="toc-list">
+    <li><a target="_top" href="#section-1">一、模板定位与特点</a></li>
+    <li><a target="_top" href="#section-2">二、目录结构与文件职责</a></li>
+    <li><a target="_top" href="#section-3">三、配置项完整说明</a></li>
+    <li><a target="_top" href="#section-4">四、本次改造要点</a></li>
+    <li><a target="_top" href="#section-5">五、作品管理器使用</a></li>
+    <li><a target="_top" href="#section-6">六、部署与验证</a></li>
+    <li><a target="_top" href="#section-7">七、常见问题与注意事项</a></li>
+    <li><a target="_top" href="#section-8">附录：改造前后对照</a></li>
+  </ol>
+</nav>
+</section>
+
+<section role="body" data-page-restart="1">
+
+<h1 id="section-1">一、模板定位与特点</h1>
+
+<div class="lead-box">
+  <p><strong>一句话定位：</strong>这是一个<strong>纯静态的作品集展示模板</strong>——把站点专属内容抽离为统一配置项后，保留原有页面结构、视觉风格、核心功能与响应式适配，使用者改一个配置文件即可上线自己的站点。</p>
+  <p><strong>一句话技术特征：</strong>零依赖、无构建步骤，不需要 <code>npm install</code>，不依赖任何前端框架，本地起一个静态服务器即可运行。</p>
+</div>
+
+<h2>（一）核心特点</h2>
+
+<table>
+  <caption>表 1-1　模板特点</caption>
+  <thead>
+    <tr><th>特点</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>单一配置源</td><td>全部品牌信息、文案、联系方式、作品数据、主题色、管理密码集中在 <code>assets/js/site.config.js</code> 一个文件</td></tr>
+    <tr><td>零依赖零构建</td><td>纯 HTML / CSS / JavaScript，无框架、无打包工具、无 node_modules</td></tr>
+    <tr><td>结构与视觉完整保留</td><td>页面结构、手作风视觉风格、7 个功能模块、5 处响应式断点全部沿用改造前实现</td></tr>
+    <tr><td>附带离线管理器</td><td>本地可视化维护作品列表，导出后覆盖配置文件即生效，全程不联网</td></tr>
+    <tr><td>可换肤</td><td>改 6 个色值即可整体换肤，通过 CSS 变量注入，无需改动样式表</td></tr>
+    <tr><td>导出安全</td><td>管理器导出只替换作品数组，品牌、联系、主题等配置项原样保留</td></tr>
+    <tr><td>无障碍完备</td><td>语义化标签、<code>aria-label</code>、键盘可达、动效偏好降级</td></tr>
+  </tbody>
+</table>
+
+<h2>（二）适用与不适用</h2>
+
+<table>
+  <caption>表 1-2　适用场景与边界</caption>
+  <thead>
+    <tr><th>适合</th><th>不适合</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>个人作品集、项目展示页</td><td>需要用户注册登录的系统</td></tr>
+    <tr><td>小团队的成果陈列页</td><td>带订单、支付、评论的业务系统</td></tr>
+    <tr><td>开源项目导航页</td><td>需要后台在线编辑内容的平台</td></tr>
+    <tr><td>部署到 GitHub Pages / Netlify / Vercel</td><td>需要服务端渲染或数据库的站点</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-2">二、目录结构与文件职责</h1>
+
+<p>模板共 10 个文件，按职责可分为四类：页面入口、样式、脚本与配置、资源与工具。</p>
+
+<table>
+  <caption>表 2-1　文件清单与职责</caption>
+  <thead>
+    <tr><th>文件</th><th>大小</th><th>职责</th><th>是否需修改</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>index.html</code></td><td>10.9 KB</td><td>站点首页：导航、主视觉、作品区、关于区、联系区、页脚、预览层与校验弹层</td><td>一般不改</td></tr>
+    <tr><td><code>assets/js/site.config.js</code></td><td>6.5 KB</td><td>唯一配置源：品牌、Hero、导航、页脚、关于、联系、作品、管理、主题九组配置</td><td><strong>核心修改对象</strong></td></tr>
+    <tr><td><code>assets/js/main.js</code></td><td>31.0 KB</td><td>渲染与交互：读取配置渲染页面、卡片生成、搜索筛选、封面预览、复制微信号</td><td>一般不改</td></tr>
+    <tr><td><code>assets/css/style.css</code></td><td>37.7 KB</td><td>全站样式：配色与网格集中于 <code>:root</code>，含 5 处响应式断点</td><td>改配色优先用配置</td></tr>
+    <tr><td><code>assets/logo.png</code></td><td>25.3 KB</td><td>站点 Logo，1024×1024 PNG，占位图待替换</td><td>替换</td></tr>
+    <tr><td><code>assets/covers/sample-1~3.png</code></td><td>17.6 / 25.2 / 23.7 KB</td><td>示例封面图，1280×720 PNG，演示卡片与预览效果</td><td>替换</td></tr>
+    <tr><td><code>tools/works-admin.html</code></td><td>34.5 KB</td><td>本地作品管理器：可视化编辑作品与封面，导出配置文件</td><td>一般不改</td></tr>
+    <tr><td><code>README.md</code></td><td>6.6 KB</td><td>模板自带的使用说明（精简版）</td><td>可选</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-3">三、配置项完整说明</h1>
+
+<p>配置文件按九个分组组织，每项均有中文注释。以下按分组列出全部可用键名。</p>
+
+<h2>（一）分组总览</h2>
+
+<table>
+  <caption>表 3-1　配置分组与对应页面区域</caption>
+  <thead>
+    <tr><th>分组</th><th>控制的页面区域</th><th>键数量</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>brand</code></td><td>浏览器标签页标题、Logo、顶部品牌名、页脚署名</td><td>7</td></tr>
+    <tr><td><code>hero</code></td><td>首页主视觉：眉标签、主标题、副标题、主按钮</td><td>4</td></tr>
+    <tr><td><code>nav</code></td><td>顶部导航菜单条目</td><td>数组</td></tr>
+    <tr><td><code>footer</code></td><td>页脚版权署名、是否显示管理入口</td><td>2</td></tr>
+    <tr><td><code>about</code></td><td>关于区：标题、引导语、正文段落、数据面板</td><td>5</td></tr>
+    <tr><td><code>contact</code></td><td>联系区：标题、说明、邮箱、微信号、按钮文字</td><td>6</td></tr>
+    <tr><td><code>works</code></td><td>作品列表：卡片、索引、筛选按钮、统计数</td><td>数组</td></tr>
+    <tr><td><code>admin</code></td><td>管理入口密码与启用开关</td><td>2</td></tr>
+    <tr><td><code>theme</code></td><td>主题配色，注入为 CSS 变量</td><td>6</td></tr>
+  </tbody>
+</table>
+
+<h2>（二）品牌与主视觉</h2>
+
+<table>
+  <caption>表 3-2　brand 与 hero 分组</caption>
+  <thead>
+    <tr><th>键名</th><th>作用</th><th>示例值</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>brand.name</code></td><td>顶部 Logo 旁的文字，同时用于页脚署名与无障碍标签</td><td>站点名称</td></tr>
+    <tr><td><code>brand.logo</code></td><td>Logo 图片路径（相对站点根）</td><td>assets/logo.png</td></tr>
+    <tr><td><code>brand.logoAlt</code></td><td>Logo 替代文字，读屏软件使用</td><td>站点名称 Logo</td></tr>
+    <tr><td><code>brand.title</code></td><td>浏览器标签页标题</td><td>站点名称 · 作品展示</td></tr>
+    <tr><td><code>brand.description</code></td><td>站点描述，显示在搜索引擎结果中</td><td>一句话描述</td></tr>
+    <tr><td><code>brand.url</code></td><td>站点正式地址</td><td>https://example.com</td></tr>
+    <tr><td><code>brand.locale</code></td><td>语言标记</td><td>zh-CN</td></tr>
+    <tr><td><code>hero.eyebrow</code></td><td>主视觉上方的小标签</td><td>AI · 自动化 · 内容生产</td></tr>
+    <tr><td><code>hero.title</code></td><td>主标题，支持 <code>&lt;br&gt;</code> 换行</td><td>用 AI 把想法<br>变成能用的东西</td></tr>
+    <tr><td><code>hero.desc</code></td><td>主视觉下方说明文字</td><td>这里是站点的作品集……</td></tr>
+    <tr><td><code>hero.ctaText</code></td><td>主按钮文字</td><td>查看作品</td></tr>
+  </tbody>
+</table>
+
+<h2>（三）导航、页脚与联系</h2>
+
+<table>
+  <caption>表 3-3　nav、footer 与 contact 分组</caption>
+  <thead>
+    <tr><th>键名</th><th>作用</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>nav[].label</code></td><td>导航文字</td><td>数组，每项一个导航条目</td></tr>
+    <tr><td><code>nav[].href</code></td><td>导航链接</td><td>锚点形式，如 <code>#works</code></td></tr>
+    <tr><td><code>footer.copyright</code></td><td>页脚版权署名</td><td>显示在年份之后</td></tr>
+    <tr><td><code>footer.showAdminLink</code></td><td>是否显示管理入口</td><td>设为 <code>false</code> 即隐藏</td></tr>
+    <tr><td><code>contact.title</code></td><td>联系区标题</td><td>默认「聊聊合作」</td></tr>
+    <tr><td><code>contact.desc</code></td><td>联系区说明文字</td><td>—</td></tr>
+    <tr><td><code>contact.email</code></td><td>收件邮箱</td><td>「发邮件」按钮使用</td></tr>
+    <tr><td><code>contact.wechat</code></td><td>微信号</td><td>「发微信」按钮复制此内容</td></tr>
+    <tr><td><code>contact.emailLabel</code></td><td>邮件按钮文字</td><td>默认「发邮件」</td></tr>
+    <tr><td><code>contact.wechatLabel</code></td><td>微信按钮文字</td><td>默认「发微信」</td></tr>
+  </tbody>
+</table>
+
+<h2>（四）关于区</h2>
+
+<p><code>about.paragraphs</code> 支持两种写法：纯字符串表示一段正文；带 <code>heading</code> 的对象表示「小标题 + 正文」的组合。</p>
+
+<pre data-lang="javascript"><code>about: {
+  title: "关于",
+  lead: "把重复的活儿，<span class=\"dot\">交给代码。</span>",
+  paragraphs: [
+    "这是一段普通正文。",
+    { heading: "小节标题", text: "小节标题下面的正文。" }
+  ],
+  highlights: [
+    { value: "3",  label: "技术方向" },
+    { value: "100%", label: "本地可运行" }
+  ]
+}</code></pre>
+<p class="step-note">「公开项目」一项由作品数自动计算，无需配置。</p>
+
+<h2>（五）作品数据</h2>
+
+<table>
+  <caption>表 3-4　works 数组字段说明</caption>
+  <thead>
+    <tr><th>字段</th><th>必填</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>tag</code></td><td>是</td><td>分类标签。用于卡片标签显示、筛选按钮自动归类，同时决定无封面时的装饰母题样式</td></tr>
+    <tr><td><code>title</code></td><td>是</td><td>作品名称</td></tr>
+    <tr><td><code>desc</code></td><td>是</td><td>一句话简介，卡片显示三行，超出省略</td></tr>
+    <tr><td><code>link</code></td><td>否</td><td>详情或源码链接，须以 <code>http://</code> 或 <code>https://</code> 开头；留空则显示入口但不跳转</td></tr>
+    <tr><td><code>covers</code></td><td>否</td><td>封面路径数组，第一张为主封面，最多 8 张。元素可为字符串，也可为 <code>{ src, alt }</code> 对象</td></tr>
+    <tr><td><code>cover</code></td><td>否</td><td>兼容旧版的单张主封面字段</td></tr>
+    <tr><td><code>coverAlt</code></td><td>否</td><td>封面替代文字，用于无障碍</td></tr>
+  </tbody>
+</table>
+
+<h2>（六）管理与主题</h2>
+
+<table>
+  <caption>表 3-5　admin 与 theme 分组</caption>
+  <thead>
+    <tr><th>键名</th><th>作用</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>admin.password</code></td><td>管理入口密码</td><td>前端明文比较，仅防误点</td></tr>
+    <tr><td><code>admin.enabled</code></td><td>管理入口开关</td><td><code>true</code> 时页脚显示「网站管理」</td></tr>
+    <tr><td><code>theme.bg</code></td><td>全站主背景</td><td>注入 <code>--bg</code></td></tr>
+    <tr><td><code>theme.bg2</code></td><td>区块交替底色</td><td>注入 <code>--bg-2</code></td></tr>
+    <tr><td><code>theme.ink</code></td><td>标题文字色</td><td>注入 <code>--ink</code></td></tr>
+    <tr><td><code>theme.text</code></td><td>正文文字色</td><td>注入 <code>--text</code></td></tr>
+    <tr><td><code>theme.accent</code></td><td>强调色</td><td>注入 <code>--accent</code>，用于按钮、序号、下划线</td></tr>
+    <tr><td><code>theme.tech</code></td><td>技术标签与外链色</td><td>注入 <code>--tech</code></td></tr>
+  </tbody>
+</table>
+
+<div class="warn-box">
+  <p><strong>管理密码的安全边界：</strong>该密码是<strong>前端明文比较</strong>——任何查看网页源代码的人都能看到它。它只能防止误点误入，<strong>不构成真实的访问控制</strong>。真正的保护依靠本地文件环境与代码仓库的推送权限。若不需要该入口，把 <code>admin.enabled</code> 与 <code>footer.showAdminLink</code> 都设为 <code>false</code> 即可彻底移除。</p>
+</div>
+
+<h1 id="section-4">四、本次改造要点</h1>
+
+<p>本次改造的目标是：把一个绑定具体站点的页面，变成任何人都能直接套用的模板。以下按改动性质分类说明。</p>
+
+<table>
+  <caption>表 4-1　改造内容分类</caption>
+  <thead>
+    <tr><th>类别</th><th>改造内容</th><th>涉及文件</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>内容抽离</td><td>品牌信息、Hero 文案、导航、页脚、关于区、联系方式、管理密码、主题色全部移入配置文件</td><td><code>site.config.js</code>（新建）</td></tr>
+    <tr><td>逻辑改造</td><td>新增配置渲染逻辑，统一注入页面元素与 CSS 变量</td><td><code>main.js</code></td></tr>
+    <tr><td>工具改造</td><td>管理器由读写 <code>data.js</code> 改为读写配置文件；导出只替换作品数组</td><td><code>works-admin.html</code></td></tr>
+    <tr><td>资源替换</td><td>站点专属封面图与 Logo 替换为通用占位素材</td><td><code>assets/covers/</code>、<code>assets/logo.png</code></td></tr>
+    <tr><td>结构清理</td><td>新增忽略规则，隔离构建产物与模板目录</td><td><code>.gitignore</code></td></tr>
+    <tr><td>缺陷修复</td><td>修复 4 处影响功能的问题</td><td>见下表</td></tr>
+  </tbody>
+</table>
+
+<h2>（一）修复的四处问题</h2>
+
+<table>
+  <caption>表 4-2　修复的问题清单</caption>
+  <thead>
+    <tr><th>问题</th><th>原因</th><th>修复方式</th><th>严重程度</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>管理器导出会破坏配置文件</td><td>用字符串查找定位作品数组时，会误命中注释里的模板示例；且拼接后首尾括号重复，导致合并结果语法错误</td><td>先把注释替换成等长空格生成「纯代码视图」，保证索引与原文一一对应，再在视图中配对括号精确定位</td><td>高</td></tr>
+    <tr><td>主标题换行标记显示为字面量</td><td>配置中的换行标记被当作普通文本写入</td><td>按换行标记切分文本节点，插入真正的换行元素，同时保留手绘装饰图形</td><td>中</td></tr>
+    <tr><td>关于区数据面板错位</td><td>配置项渲染进嵌套容器，破坏了父级网格布局</td><td>改为直接注入面板容器，保持与手写卡片完全平级的结构</td><td>中</td></tr>
+    <tr><td>示例封面数字与卡片编号重复</td><td>占位封面图内含大号数字，与卡片自身编号视觉冲突</td><td>重新生成不含大号数字的示例封面</td><td>低</td></tr>
+  </tbody>
+</table>
+
+<h2>（二）导出机制的设计变更</h2>
+
+<p>这是本次改造中最需要理解的一处机制变化。改造前，导出文件会整体覆盖数据文件；改造后改为<strong>只替换作品数组</strong>，其余配置原样保留。</p>
+
+<div class="flowchart-svg">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 420" width="660" height="420" role="img" aria-label="导出时的配置合并逻辑流程图">
+  <defs>
+    <marker id="fa" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#2F4A6E"/>
+    </marker>
+    <marker id="fb" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#C8322A"/>
+    </marker>
+  </defs>
+  <!-- 连线 -->
+  <line x1="330" y1="44" x2="330" y2="74" stroke="#2F4A6E" stroke-width="1.6" marker-end="url(#fa)"/>
+  <line x1="330" y1="122" x2="330" y2="152" stroke="#2F4A6E" stroke-width="1.6" marker-end="url(#fa)"/>
+  <line x1="300" y1="212" x2="120" y2="248" stroke="#2F4A6E" stroke-width="1.6" marker-end="url(#fa)"/>
+  <line x1="360" y1="212" x2="520" y2="248" stroke="#C8322A" stroke-width="1.6" marker-end="url(#fb)"/>
+  <line x1="120" y1="296" x2="120" y2="330" stroke="#2F4A6E" stroke-width="1.6" marker-end="url(#fa)"/>
+  <!-- 分支标签 -->
+  <text x="196" y="228" font-size="13" fill="#2F4A6E" text-anchor="middle">是</text>
+  <text x="452" y="228" font-size="13" fill="#C8322A" text-anchor="middle">否</text>
+  <!-- 节点 -->
+  <rect x="240" y="4" width="180" height="40" rx="19" fill="#EDF1F7" stroke="#2F4A6E" stroke-width="1.5"/>
+  <text x="330" y="29" font-size="14.5" fill="#141414" text-anchor="middle">管理器中编辑作品</text>
+  <rect x="240" y="74" width="180" height="48" rx="3" fill="#FFFFFF" stroke="#2F4A6E" stroke-width="1.5"/>
+  <text x="330" y="103" font-size="14.5" fill="#141414" text-anchor="middle">生成作品数组片段</text>
+  <polygon points="330,152 425,196 330,240 235,196" fill="#EDF1F7" stroke="#2F4A6E" stroke-width="1.5"/>
+  <text x="330" y="201" font-size="14" fill="#141414" text-anchor="middle">有作品字段？</text>
+  <rect x="25" y="248" width="190" height="48" rx="3" fill="#FFFFFF" stroke="#2F4A6E" stroke-width="1.5"/>
+  <text x="120" y="277" font-size="14.5" fill="#141414" text-anchor="middle">仅替换作品数组</text>
+  <rect x="425" y="248" width="190" height="48" rx="3" fill="#FFFFFF" stroke="#C8322A" stroke-width="1.5"/>
+  <text x="520" y="277" font-size="14.5" fill="#141414" text-anchor="middle">整体替换为新片段</text>
+  <rect x="25" y="330" width="190" height="48" rx="3" fill="#FFFFFF" stroke="#2F4A6E" stroke-width="1.5"/>
+  <text x="120" y="359" font-size="14.5" fill="#141414" text-anchor="middle">其余配置保持不变</text>
+</svg>
+</div>
+<p class="figure-caption">图 1　导出时的配置合并逻辑</p>
+
+<p>这一改动的实际意义：使用者先在配置里填好品牌与联系方式，之后每次用管理器维护作品再导出，<strong>品牌与联系方式不会被覆盖掉</strong>。</p>
+<h1 id="section-5">五、作品管理器使用</h1>
+
+<p>管理器是纯本地工具，不连接任何服务器。所有改动先存在内存中，导出才落盘。</p>
+
+<h2>（一）进入方式</h2>
+
+<table>
+  <caption>表 5-1　管理器进入方式</caption>
+  <thead>
+    <tr><th>方式</th><th>操作</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>首页入口</td><td>页脚「网站管理」→ 输入密码 → 进入</td><td>需先在配置中把 <code>admin.enabled</code> 设为 <code>true</code></td></tr>
+    <tr><td>直接打开</td><td>双击 <code>tools/works-admin.html</code></td><td>本地文件方式，不经过密码校验</td></tr>
+  </tbody>
+</table>
+
+<h2>（二）操作步骤</h2>
+
+<table>
+  <caption>表 5-2　管理器操作步骤</caption>
+  <thead>
+    <tr><th>步骤</th><th>操作</th><th>说明</th></tr>
+  </thead>
+    <tbody>
+    <tr><td>一</td><td>左侧选作品，或点「＋ 新增」</td><td>列表项显示缩略图、名称、分类与图片数</td></tr>
+    <tr><td>二</td><td>右侧修改字段</td><td>分类标签、作品名称、简介、链接；简介有实时字数计数</td></tr>
+    <tr><td>三</td><td>封面区添加/删除/排序图片</td><td>支持点击选择与拖拽上传，第一张为主封面</td></tr>
+    <tr><td>四</td><td>点「保存修改」</td><td>写入内存并刷新列表，底部提示需导出</td></tr>
+    <tr><td>五</td><td>点「导出配置」</td><td>下载新文件，覆盖 <code>assets/js/site.config.js</code> 即生效</td></tr>
+  </tbody>
+</table>
+
+<p>若本次新增了本地图片文件，点击「下载新增的图片文件」可把它们下载到本地，再放进 <code>assets/covers/</code> 目录。</p>
+
+<h2>（三）字段校验规则</h2>
+
+<table>
+  <caption>表 5-3　校验规则</caption>
+  <thead>
+    <tr><th>字段</th><th>必填</th><th>限制</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>分类标签</td><td>是</td><td>不超过 12 字</td></tr>
+    <tr><td>作品名称</td><td>是</td><td>不超过 40 字</td></tr>
+    <tr><td>一句话简介</td><td>是</td><td>不超过 120 字</td></tr>
+    <tr><td>源码 / 详情链接</td><td>否</td><td>须以 <code>http://</code> 或 <code>https://</code> 开头，或留空</td></tr>
+    <tr><td>封面数量</td><td>—</td><td>每个作品最多 8 张</td></tr>
+    <tr><td>图片体积</td><td>—</td><td>单张不超过 300KB</td></tr>
+    <tr><td>图片格式</td><td>—</td><td>png / jpg / jpeg / webp / gif</td></tr>
+    <tr><td>图片说明</td><td>否</td><td>单张不超过 40 字</td></tr>
+  </tbody>
+</table>
+
+<p>存在未通过校验的作品时，导出按钮会拒绝导出并列出问题作品，修正后再导出即可。</p>
+
+<h1 id="section-6">六、部署与验证</h1>
+
+<h2>（一）本地预览</h2>
+
+<p>在模板根目录打开命令行执行：</p>
+
+<pre data-lang="bash"><code>python -m http.server 8000</code></pre>
+<p class="step-note">浏览器访问 <code>http://localhost:8000/</code> 即可看到完整站点。</p>
+
+<div class="warn-box">
+  <p><strong>注意：</strong>直接双击打开 <code>index.html</code> 也能显示页面，但部分浏览器在本地文件协议下会导致 <code>site.config.js</code> 加载异常、作品列表为空。正式预览请使用上面的本地服务器方式。</p>
+</div>
+
+<h2>（二）部署方式</h2>
+
+<table>
+  <caption>表 6-1　三种部署方式</caption>
+  <thead>
+    <tr><th>方式</th><th>步骤</th><th>说明</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>本地预览</td><td>起静态服务器访问 <code>localhost:8000</code></td><td>开发调试用</td></tr>
+    <tr><td>GitHub Pages</td><td>推送文件 → 仓库设置中 Pages 选 main 分支根目录 → 等待部署</td><td>仓库名即站点域名，部署通常需数十分钟</td></tr>
+    <tr><td>其他静态托管</td><td>整个目录原样上传</td><td>Netlify、Vercel、对象存储等均可，无需服务端配置</td></tr>
+  </tbody>
+</table>
+
+<h2>（三）交付前验证结论</h2>
+
+<p>模板改造完成后执行了自动化验证，结果如下。</p>
+
+<table>
+  <caption>表 6-2　验证项目与结果</caption>
+  <thead>
+    <tr><th>验证类别</th><th>项目</th><th>结果</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>配置驱动渲染</td><td>标题、Logo 替代文字、品牌名、导航生成、眉标签、主标题换行、手绘装饰保留</td><td>全部通过</td></tr>
+    <tr><td>配置驱动渲染</td><td>关于区小标题与段落、数据面板平级、邮箱、微信号、页脚署名、管理入口默认隐藏</td><td>全部通过</td></tr>
+    <tr><td>配置驱动渲染</td><td>卡片数与作品数一致、索引条目数、封面图数、分类按钮自动汇总、统计数同步、主题色应用、年份填充</td><td>全部通过</td></tr>
+    <tr><td>交互功能</td><td>关键词搜索命中、无结果空状态、清除筛选恢复、分类筛选</td><td>全部通过</td></tr>
+    <tr><td>交互功能</td><td>封面预览层打开与关闭、缩略图数量、左右切换与计数</td><td>全部通过</td></tr>
+    <tr><td>降级路径</td><td>剪贴板接口不可用时，提示气泡直接显示微信号供手动抄录</td><td>通过</td></tr>
+    <tr><td>响应式</td><td>390 / 768 / 1024 / 1440 四档宽度渲染</td><td>全部正常</td></tr>
+    <tr><td>导出机制</td><td>无作品字段、空数组、注释干扰、二次合并幂等</td><td>四个边界场景全部通过</td></tr>
+    <tr><td>资源完整性</td><td>配置引用的资源缺失检查、页面资源引用检查</td><td>零缺失</td></tr>
+    <tr><td>内容纯净度</td><td>站点专属关键词扫描</td><td>零残留</td></tr>
+  </tbody>
+</table>
+
+<p class="step-note">自动化检查共 32 项，覆盖配置驱动的渲染结果 25 项与核心交互 7 项，均通过。</p>
+
+<h1 id="section-7">七、常见问题与注意事项</h1>
+
+<h2>（一）常见问题</h2>
+
+<table>
+  <caption>表 7-1　问题与处理</caption>
+  <thead>
+    <tr><th>现象</th><th>原因</th><th>处理</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>页面显示「暂无作品」</td><td>配置文件未加载，或作品数组为空</td><td>确认用本地服务器方式预览；检查配置中作品数组是否为空</td></tr>
+    <tr><td>双击 HTML 后作品为空</td><td>浏览器在本地文件协议下限制脚本加载</td><td>改用本地服务器方式预览</td></tr>
+    <tr><td>封面显示「封面加载失败」</td><td>图片不存在，或文件名与引用不匹配</td><td>核对文件是否在封面目录、文件名大小写是否一致</td></tr>
+    <tr><td>改完配置页面没变化</td><td>浏览器缓存</td><td>强制刷新（Ctrl+F5），或调整首页中静态文件引用后的版本号</td></tr>
+    <tr><td>导出后配置被覆盖</td><td>使用了旧版本的管理器</td><td>确认管理器的导出逻辑为「只替换作品数组」</td></tr>
+    <tr><td>分类筛选按钮缺少某类</td><td>该分类下已无作品</td><td>分类按钮按现有作品的标签汇总，无作品的分类不显示</td></tr>
+    <tr><td>复制微信号无反应</td><td>浏览器不支持剪贴板接口</td><td>提示气泡中会直接显示微信号，手动抄录即可</td></tr>
+    <tr><td>部署后线上没变化</td><td>部署尚未完成</td><td>等待数十分钟后重试</td></tr>
+  </tbody>
+</table>
+
+<h2>（二）注意事项</h2>
+
+<table>
+  <caption>表 7-2　使用注意事项</caption>
+  <thead>
+    <tr><th>事项</th><th>要求</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>配置文件是唯一入口</td><td>不要在首页 HTML 里直接改文案，那部分内容会被配置覆盖</td></tr>
+    <tr><td>导出必须落盘</td><td>管理器中的修改只存在于内存，页面刷新即丢失</td></tr>
+    <tr><td>文件名严格一致</td><td>封面图片文件名须与配置引用完全一致，大小写与连字符均敏感</td></tr>
+    <tr><td>图片体积控制</td><td>封面建议 16:9、300KB 以内，避免影响页面加载</td></tr>
+    <tr><td>管理密码非真实防护</td><td>仅为防误点，不要用它保护任何敏感内容</td></tr>
+    <tr><td>模板与站点隔离</td><td>模板目录已加入忽略规则，不会被误发布到线上站点</td></tr>
+  </tbody>
+</table>
+
+<h1 id="section-8">附录：改造前后对照</h1>
+
+<table>
+  <caption>表 8-1　改造前后逐项对照</caption>
+  <thead>
+    <tr><th>对照项</th><th>改造前</th><th>改造后</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>数据文件</td><td><code>assets/js/data.js</code>，仅存作品与邮箱</td><td><code>assets/js/site.config.js</code>，九组配置</td></tr>
+    <tr><td>品牌信息</td><td>硬编码在首页 HTML</td><td>移入 <code>brand</code> 分组</td></tr>
+    <tr><td>联系方式</td><td>邮箱在两个文件重复、微信号硬编码</td><td>统一到 <code>contact</code> 分组</td></tr>
+    <tr><td>管理密码</td><td>硬编码在首页内联脚本</td><td>移入 <code>admin</code> 分组</td></tr>
+    <tr><td>导航</td><td>硬编码在首页 HTML</td><td>移入 <code>nav</code> 数组，运行时生成</td></tr>
+    <tr><td>关于区文案</td><td>硬编码在首页 HTML</td><td>移入 <code>about</code> 分组，支持小标题</td></tr>
+    <tr><td>主题配色</td><td>改样式表 <code>:root</code></td><td>改 <code>theme</code> 分组，运行时注入变量</td></tr>
+    <tr><td>作品封面</td><td>8 个真实作品的 43 张截图</td><td>3 张通用示例图</td></tr>
+    <tr><td>管理器导出</td><td>整体覆盖数据文件</td><td>只替换作品数组，其余配置保留</td></tr>
+    <tr><td>管理器读取</td><td>读 <code>data.js</code></td><td>读 <code>site.config.js</code></td></tr>
+    <tr><td>页面结构与视觉</td><td colspan="2">完全保留，未作改动</td></tr>
+    <tr><td>核心功能模块</td><td colspan="2">完全保留，未作改动</td></tr>
+    <tr><td>响应式断点</td><td colspan="2">完全保留，未作改动</td></tr>
+  </tbody>
+</table>
+
+<p class="step-note">本说明依据 template/ 目录的实际代码与本次改造验证记录编写；模板代码变更后，应同步修订本说明的对应章节。</p>
+
+</section>
+
+
+<script>
+(function () {
+  'use strict';
+  var btn = document.getElementById('btn-print');
+  if (btn) btn.addEventListener('click', function () { window.print(); });
+})();
+</script>
+</body>
+</html>
