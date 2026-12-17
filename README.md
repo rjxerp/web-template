@@ -4,6 +4,7 @@
 
 **零依赖、无构建步骤**——没有 `npm install`，没有打包工具，改完文件刷新即可看到效果。适合部署到 GitHub Pages、Netlify、Vercel 或任意静态服务器。
 
+网站模板样式展示链接：https://rjxerp.github.io/web-template/
 ---
 
 ## 快速开始
