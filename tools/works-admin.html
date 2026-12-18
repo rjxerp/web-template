@@ -3,24 +3,48 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品管理器 · 站点名称</title>
+<title>作品管理器 · 示例作品集</title>
 <style>
 /* ============================================================
-   站点名称 · 本地作品管理器
+   示例作品集 · 本地作品管理器（通用模板）
    与主站同一套设计语言：纸白 / 墨黑 / 朱砂红 / 细线 / 等宽标签
-   本工具只读写本地 site.config.js，不连接任何服务器
+   本工具只读写本地 data.js，不连接任何服务器
    ============================================================ */
 :root {
   --bg: #FBFAF8; --bg-2: #F3F0E9; --surface: #FFFFFF; --surface-2: #F7F5F0;
-  --ink: #141414; --text: #33302C; --sub: #756F64; --faint: #A8A196;
-  --accent: #C8322A; --accent-strong: #9E241E; --accent-soft: #F5E7E3;
+  --ink: #141414; --text: #33302C; --sub: #756F64; --faint: #8E887C;
+  --accent: #C8322A; --accent-strong: #9E241E; --accent-soft: #F5E7E3; --on-accent: #FFFFFF;
   --border: #E5E1D8; --border-strong: #D8D2C6;
+  --ink-block: #141414; --on-ink: #FAF8F4; --header-bg: rgba(251, 250, 248, .94);
+  --success-soft: #EAF2EE; --success: #2E6B4F;
   --font-serif: Georgia, "Songti SC", "STSong", SimSun, serif;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
     "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, Menlo, monospace;
   --sp-1: 8px; --sp-2: 16px; --sp-3: 24px; --sp-4: 32px;
   --radius: 2px;
+}
+/* 皮肤：与主站同款 4 套，随 localStorage 自动跟随，避免从深色主站进入时闪白 */
+[data-theme="dark"] {
+  --bg:#141414; --bg-2:#1D1B19; --surface:#1D1B19; --surface-2:#242220;
+  --ink:#F2EFE9; --text:#EDE9E2; --sub:#A8A196; --faint:#7C776E;
+  --accent:#E8675A; --accent-strong:#F08B7F; --accent-soft:#3A2320; --on-accent:#141414;
+  --border:#33312E; --border-strong:#45423E; --ink-block:#0E0E0E; --on-ink:#FAF8F4;
+  --header-bg:rgba(20,20,20,.94); --success:#6FBF8F; --success-soft:#1E3327;
+}
+[data-theme="navy"] {
+  --bg:#F4F6FA; --bg-2:#E8EDF5; --surface:#FFFFFF; --surface-2:#EDF1F7;
+  --ink:#1B2A4A; --text:#263450; --sub:#5B6B85; --faint:#7E8CA3;
+  --accent:#8A6310; --accent-strong:#6F4E0C; --accent-soft:#F3E9D5; --on-accent:#FFFFFF;
+  --border:#D8DFEA; --border-strong:#B8C3D4; --ink-block:#1B2A4A; --on-ink:#FFFFFF;
+  --header-bg:rgba(244,246,250,.94); --success:#2E6B4F; --success-soft:#E7F0EA;
+}
+[data-theme="bamboo"] {
+  --bg:#EFF3EB; --bg-2:#E4EBE1; --surface:#F9FBF6; --surface-2:#E9EFE6;
+  --ink:#18251C; --text:#2E4033; --sub:#4C6153; --faint:#758A7C;
+  --accent:#2F5A3D; --accent-strong:#254A32; --accent-soft:#E0E6E2; --on-accent:#FFFFFF;
+  --border:#DCE5D6; --border-strong:#B9CCB4; --ink-block:#18251C; --on-ink:#F5F9F6;
+  --header-bg:rgba(239,243,235,.94); --success:#2E7D32; --success-soft:#E4EFE6;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -36,7 +60,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
   padding: var(--sp-2) var(--sp-3);
-  background: rgba(251, 250, 248, .94);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--border);
 }
 .topbar h1 { font-size: 18px; margin: 0; letter-spacing: .01em; }
@@ -55,13 +79,18 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
   cursor: pointer; transition: all .18s cubic-bezier(.22,1,.36,1);
 }
 .btn:hover { border-color: var(--sub); }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .btn-primary:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
 .btn-danger { color: var(--accent); border-color: var(--accent); background: transparent; }
-.btn-danger:hover { background: var(--accent); color: #fff; }
+.btn-danger:hover { background: var(--accent); color: var(--on-accent); }
 .btn-ghost { background: transparent; border-color: transparent; color: var(--sub); }
 .btn-ghost:hover { border-color: var(--border); color: var(--ink); }
 .btn-sm { min-height: 30px; padding: 0 10px; font-size: 12px; }
+.draft-badge {
+  font-family: var(--font-mono); font-size: 11px; color: var(--success);
+  background: var(--success-soft); border: 1px solid var(--success);
+  border-radius: var(--radius); padding: 4px 8px; letter-spacing: .04em;
+}
 
 .layout {
   display: grid; grid-template-columns: 320px minmax(0, 1fr);
@@ -152,7 +181,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 .cover-card-acts .btn { flex: 1 1 auto; }
 .cover-badge {
   display: inline-block; font-family: var(--font-mono); font-size: 10px;
-  color: #fff; background: var(--accent); padding: 1px 5px; border-radius: 2px;
+  color: var(--on-accent); background: var(--accent); padding: 1px 5px; border-radius: 2px;
 }
 .cover-add {
   width: 132px; height: 76px; border: 1px dashed var(--border-strong);
@@ -172,7 +201,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
   font-family: var(--font-mono); font-size: 12px;
   background: rgba(255,255,255,.7); padding: 1px 5px; border-radius: 2px;
 }
-.notice.is-ok { border-color: #2E6B4F; background: #EAF2EE; }
+.notice.is-ok { border-color: var(--success); background: var(--success-soft); }
 .err-list { margin: 0 0 var(--sp-2); padding: 0; list-style: none; }
 .err-list li {
   font-size: 13px; color: var(--accent); padding: 2px 0 2px 16px; position: relative;
@@ -185,7 +214,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 }
 .toast {
   position: fixed; left: 50%; bottom: 32px; transform: translate(-50%, 16px);
-  background: var(--ink); color: #FAF8F4; padding: 10px 20px;
+  background: var(--ink-block); color: var(--on-ink); padding: 10px 20px;
   border: 1px solid var(--accent); border-radius: var(--radius);
   font-family: var(--font-mono); font-size: 13px; opacity: 0; pointer-events: none;
   transition: opacity .2s, transform .2s; z-index: 50;
@@ -196,16 +225,29 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
   .grid-2 { grid-template-columns: 1fr; }
 }
 </style>
+<!-- 皮肤跟随：与主站共用 localStorage key，进入管理页时套用同一皮肤，避免闪白 -->
+<script>
+  (function () {
+    'use strict';
+    try {
+      var t = localStorage.getItem('portfolio-skin') || '';
+      var valid = { '': 1, dark: 1, navy: 1, bamboo: 1 };
+      if (valid[t]) document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
 </head>
 <body>
 
 <div class="topbar">
   <h1>作品管理器</h1>
-  <p class="tagline">站点名称 · LOCAL ADMIN</p>
+  <p class="tagline">示例作品集 · LOCAL ADMIN</p>
   <span class="spacer"></span>
+  <span class="draft-badge" id="draft-badge" hidden>● 草稿已自动保存</span>
   <button class="btn" id="btn-reset" type="button">撤销全部修改</button>
-  <button class="btn" id="btn-copy" type="button">复制配置</button>
-  <button class="btn btn-primary" id="btn-export" type="button">导出配置</button>
+  <button class="btn" id="btn-copy" type="button">复制 data.js</button>
+  <button class="btn" id="btn-write" type="button">写回 data.js</button>
+  <button class="btn btn-primary" id="btn-export" type="button">导出 data.js</button>
 </div>
 
 <div class="layout">
@@ -222,9 +264,9 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     <h2 id="form-title">编辑作品</h2>
 
     <div class="notice" id="notice">
-      本工具<strong>不连接服务器</strong>：改动保存在内存里，点右上角
-      <strong>导出配置</strong> 下载新文件，再覆盖
-      <code>assets/js/site.config.js</code> 即可生效（只替换作品列表，其余配置保留）。图片文件请放进
+      本工具<strong>不连接服务器</strong>：输入的内容会<strong>自动存为本机浏览器草稿</strong>，刷新或关掉页面都不会丢；确认无误后点
+      <strong>写回 data.js</strong>（浏览器支持时可直接覆盖本地文件）或 <strong>导出 data.js</strong> 下载新文件覆盖
+      <code>assets/js/data.js</code> 即真正生效。作品简介<strong>不限字数</strong>，卡片超出 3 行的部分点「详细介绍↗」看全文。图片文件请放进
       <code>assets/covers/</code> 目录。
     </div>
 
@@ -238,19 +280,19 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 
     <div class="field">
       <label for="f-title">作品名称</label>
-      <input type="text" id="f-title" maxlength="40" placeholder="如：示例作品 · Web版">
+      <input type="text" id="f-title" maxlength="40" placeholder="如：示例项目 · 任务看板">
     </div>
 
     <div class="field">
-      <label for="f-desc">一句话简介</label>
-      <textarea id="f-desc" maxlength="120" placeholder="这个作品做了什么、解决什么问题"></textarea>
-      <p class="hint"><span id="desc-len">0</span> / 120 字（卡片显示 3 行，超出省略）</p>
+      <label for="f-desc">作品简介</label>
+      <textarea id="f-desc" placeholder="这个作品做了什么、解决什么问题（不限字数）"></textarea>
+      <p class="hint"><span id="desc-len">0</span> 字（不限字数；卡片显示 3 行，超出部分点「详细介绍↗」看全文）</p>
     </div>
 
     <div class="field">
       <label for="f-link">源码 / 详情链接</label>
-      <input type="text" id="f-link" placeholder="https://github.com/… 或留空">
-      <p class="hint">留空则卡片显示为「查看详情 →」但不跳转。</p>
+      <input type="text" id="f-link" placeholder="https://example.com/… 或留空">
+      <p class="hint">留空则卡片显示为「作品链接 →」但不跳转。</p>
     </div>
 
     <div class="field">
@@ -263,10 +305,10 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
         <input type="file" id="file-input" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
         <p class="hint" style="margin-top:12px;">
           支持拖拽图片到本区域；也可直接填写已放好的图片路径，如
-          <code style="font-family:var(--font-mono)">assets/covers/xxx.png</code>。
+          <code style="font-family:var(--font-mono)">assets/covers/xxx.webp</code>（推荐 WebP，单张 ≤150KB）。
         </p>
       </div>
-      <p class="hint">第一张为主封面；卡片右下角会显示总张数，双击封面可逐张查看。</p>
+      <p class="hint">第一张为主封面；卡片右下角会显示总张数，点击封面可逐张查看。</p>
     </div>
 
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
@@ -278,7 +320,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 
     <details style="margin-top:24px;">
       <summary style="cursor:pointer;font-family:var(--font-mono);font-size:12px;color:var(--sub);letter-spacing:.08em;">
-        预览导出的配置
+        预览导出的 data.js
       </summary>
       <pre class="output" id="output" style="margin-top:12px;"></pre>
     </details>
@@ -287,7 +329,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/js/site.config.js"></script>
+<script src="../assets/js/data.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -298,12 +340,14 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
   var ALLOWED_EXT = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
   var COVER_DIR = 'assets/covers/';
 
-  var LABEL_MAX = 12, TITLE_MAX = 40, DESC_MAX = 120, ALT_MAX = 40;
+  var LABEL_MAX = 12, TITLE_MAX = 40, ALT_MAX = 40;
+  var DRAFT_KEY = 'portfolio-admin-draft-v1';   /* 本机草稿，刷新不丢 */
 
   /* ---------------- 状态 ---------------- */
-  var works = [];          /* 当前编辑中的作品列表（深拷贝自配置文件的 works） */
+  var works = [];          /* 当前编辑中的作品列表（深拷贝自 data.js） */
   var currentId = null;    /* 当前编辑的作品 id */
   var nextId = 1;
+  var draftTimer = null;
 
   var $ = function (id) { return document.getElementById(id); };
   var el = function (tag, cls, text) {
@@ -322,7 +366,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     t._timer = setTimeout(function () { t.classList.remove('is-show'); }, 2400);
   }
 
-  /* 读取配置里的作品（兼容旧单张 cover 与新 covers 数组） */
+  /* 读取 data.js 的作品（兼容旧单张 cover 与新 covers 数组） */
   function coversOf(item) {
     var out = [];
     if (item && Array.isArray(item.covers)) {
@@ -340,7 +384,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     return m ? m[1].toLowerCase() : '';
   }
 
-  /* 管理页位于 tools/ 下，配置文件里的路径是相对站点根的；
+  /* 管理页位于 tools/ 下，data.js 里的路径是相对站点根的；
      预览时补一级 "../"，导出时仍写原路径 */
   function previewSrc(src) {
     if (!src) return '';
@@ -371,7 +415,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 
   /* ---------------- 载入数据 ---------------- */
   function loadData() {
-    var src = (window.SITE_CONFIG && window.SITE_CONFIG.works) || [];
+    var src = (window.SITE_DATA && window.SITE_DATA.works) || [];
     works = src.map(function (w, i) {
       var id = 'w' + (i + 1);
       return {
@@ -391,6 +435,81 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     });
     nextId = maxN + 1;
     currentId = works.length ? works[0].id : null;
+  }
+
+  /* ---------------- 草稿：输入即存本机，刷新不丢 ---------------- */
+  function setDraftBadge(on, msg) {
+    var b = $('draft-badge');
+    if (!b) return;
+    b.hidden = !on;
+    b.textContent = msg || '● 草稿已自动保存';
+  }
+
+  /* 草稿只存纯数据，不存图片 dataUrl（localStorage 有容量上限） */
+  function slimWorks() {
+    return works.map(function (w) {
+      return {
+        id: w.id, tag: w.tag, title: w.title, desc: w.desc, link: w.link,
+        covers: w.covers.map(function (c) {
+          return { src: c.src, alt: c.alt || '', fileName: c.fileName || '' };
+        })
+      };
+    });
+  }
+
+  function saveDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        nextId: nextId, currentId: currentId, works: slimWorks()
+      }));
+      setDraftBadge(true);
+      return true;
+    } catch (e) {
+      setDraftBadge(true, '● 草稿过大，请点「写回 data.js」保存');
+      return false;
+    }
+  }
+
+  function scheduleDraftSave() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () {
+      saveDraft();
+      refreshOutput();
+    }, 250);
+  }
+
+  function loadDraft() {
+    try {
+      var raw = localStorage.getItem(DRAFT_KEY);
+      if (!raw) return false;
+      var d = JSON.parse(raw);
+      if (!d || !Array.isArray(d.works) || !d.works.length) return false;
+      works = d.works.map(function (w) {
+        return {
+          id: w.id, tag: w.tag || '', title: w.title || '',
+          desc: w.desc || '', link: w.link || '',
+          covers: (w.covers || []).map(function (c) {
+            return { src: c.src, alt: c.alt || '', fileName: c.fileName || '' };
+          })
+        };
+      });
+      var maxN = 0;
+      works.forEach(function (w) {
+        var n = parseInt(String(w.id).replace(/\D/g, ''), 10);
+        if (n > maxN) maxN = n;
+      });
+      nextId = d.nextId > maxN ? d.nextId : maxN + 1;
+      currentId = null;
+      works.forEach(function (w) { if (w.id === d.currentId) currentId = w.id; });
+      if (!currentId) currentId = works[0].id;
+      setDraftBadge(true, '● 已恢复未导出的草稿');
+      return true;
+    } catch (e) { return false; }
+  }
+
+  function clearDraft() {
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    setDraftBadge(false);
   }
 
   /* ---------------- 列表渲染 ---------------- */
@@ -507,7 +626,10 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
       alt.maxLength = ALT_MAX;
       alt.placeholder = '图片说明（无障碍 alt）';
       alt.value = c.alt || '';
-      alt.addEventListener('input', function () { c.alt = alt.value; });
+      alt.addEventListener('input', function () {
+        c.alt = alt.value;
+        scheduleDraftSave();
+      });
       meta.appendChild(alt);
 
       var acts = el('div', 'cover-card-acts');
@@ -544,12 +666,14 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     var tmp = w.covers[i];
     w.covers[i] = w.covers[j];
     w.covers[j] = tmp;
+    saveDraft();
     renderCovers(w.covers);
   }
 
   function removeCover(i) {
     var w = current(); if (!w) return;
     w.covers.splice(i, 1);
+    saveDraft();
     renderCovers(w.covers);
     renderList();
   }
@@ -588,6 +712,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
           fileName: fileName,
           dataUrl: e.target.result
         });
+        saveDraft();
         renderCovers(w.covers);
         renderList();
       };
@@ -603,8 +728,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     else if (w.tag.length > LABEL_MAX) errs.push('分类标签不超过 ' + LABEL_MAX + ' 字');
     if (!w.title.trim()) errs.push('作品名称不能为空');
     else if (w.title.length > TITLE_MAX) errs.push('作品名称不超过 ' + TITLE_MAX + ' 字');
-    if (!w.desc.trim()) errs.push('一句话简介不能为空');
-    else if (w.desc.length > DESC_MAX) errs.push('简介不超过 ' + DESC_MAX + ' 字');
+    if (!w.desc.trim()) errs.push('作品简介不能为空');
     if (w.link && w.link !== '#' && !/^https?:\/\//i.test(w.link)) {
       errs.push('链接需以 http:// 或 https:// 开头，或留空');
     }
@@ -635,21 +759,20 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     return w;
   }
 
-  /* 生成导出的 site.config.js
-     关键设计：只替换 works 数组，原文件里的 brand / hero / contact / theme 等
-     配置项原样保留——避免导出作品时把用户的品牌与联系方式一并覆盖掉。 */
-  function buildConfigJs() {
+  function buildDataJs() {
     var lines = [];
-    lines.push('/* 站点配置 · 由作品管理器导出');
+    lines.push('/* 示例作品集 · 网站数据（通用模板）');
     lines.push('   维护方式：只改本文件；刷新页面即可看到更新。');
     lines.push(' */');
-    lines.push('window.SITE_CONFIG = {');
+    lines.push('window.SITE_DATA = {');
+    lines.push('  contactEmail: "' + ((window.SITE_DATA && window.SITE_DATA.contactEmail) || 'hello@example.com') + '",');
+    lines.push('  contactWechat: "' + ((window.SITE_DATA && window.SITE_DATA.contactWechat) || 'your-wechat-id') + '",');
     lines.push('  /* 作品列表');
     lines.push('     字段说明：');
-    lines.push('       tag   —— 分类标签，用于卡片标签与筛选按钮归类');
+    lines.push('       tag   —— 分类标签，如「网站」「小程序」「工具」');
     lines.push('       title —— 作品名称');
-    lines.push('       desc  —— 一句话简介');
-    lines.push('       link  —— 详情链接；没有就填 ""');
+    lines.push('       desc  —— 作品简介（不限字数；卡片显示 3 行，超出部分点「详细介绍↗」看全文）');
+    lines.push('       link  —— 详情链接；没有就填 "#"');
     lines.push('       cover —— 兼容旧版的主封面（等同 covers[0]，可继续保留）');
     lines.push('       covers—— 多张封面路径数组，第一张是主封面');
     lines.push('       coverAlt —— 封面图片的替代文字（无障碍）');
@@ -658,10 +781,10 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     lines.push('     {');
     lines.push('       tag: "网站",');
     lines.push('       title: "作品名称",');
-    lines.push('       desc: "一句话介绍这个作品做了什么。",');
-    lines.push('       link: "https://example.com",');
-    lines.push('       cover: "assets/covers/xxx.png",');
-    lines.push('       covers: ["assets/covers/xxx.png", "assets/covers/yyy.png"],');
+    lines.push('       desc: "介绍这个作品做了什么、解决什么问题（不限字数）。",');
+    lines.push('       link: "#",');
+    lines.push('       cover: "assets/covers/xxx.webp",');
+    lines.push('       covers: ["assets/covers/xxx.webp", "assets/covers/yyy.webp"],');
     lines.push('       coverAlt: "作品名称 界面截图"');
     lines.push('     }');
     lines.push('  */');
@@ -693,54 +816,8 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
       lines.push('');
     });
     lines.push('  ]');
-    lines.push('');
-    lines.push('  /* 其余配置项（品牌 / 文案 / 联系信息 / 主题色）请保留在下方，');
-    lines.push('     详见 site.config.js 中的注释说明 */');
     lines.push('};');
     return lines.join('\n');
-  }
-
-  /* 把导出的 works 片段合并回原配置文件，保留其余配置项
-     定位方式：跳过注释块（/* ... *\/）后，从后往前找 works 数组，
-     避免误匹配到注释里的模板示例 */
-  function mergeConfig(originalText, worksBlock) {
-    var src = String(originalText || '');
-    if (!src) return worksBlock;
-
-    /* 1) 生成"纯代码"视图：把注释内容替换成等长空格（保留换行），
-          这样注释视图与原文的字符索引一一对应，定位结果可直接用于原文切片 */
-    var code = src.replace(/\/\*[\s\S]*?\*\//g, function (m) {
-      return m.replace(/[^\n]/g, ' ');
-    }).replace(/\/\/[^\n]*/g, function (m) {
-      return m.replace(/[^\n]/g, ' ');
-    });
-
-    /* 2) 在纯代码视图里定位 works 数组的起止 */
-    var start = code.indexOf('works: [');
-    if (start === -1) {
-      /* 原文件里找不到 works 数组：退化为整体替换 */
-      return worksBlock;
-    }
-    var open = code.indexOf('[', start);
-    var depth = 0, end = -1;
-    for (var i = open; i < code.length; i++) {
-      var ch = code.charAt(i);
-      if (ch === '[') depth++;
-      else if (ch === ']') {
-        depth--;
-        if (depth === 0) { end = i + 1; break; }
-      }
-    }
-    if (end === -1) return worksBlock;
-
-    /* 3) 组装：原 works 之前的内容 + 新块 + 原 works 之后的内容
-       新块本身已含 works: [ ... ]，两端括号不重复 */
-    var before = src.slice(0, start);
-    var after = src.slice(end);
-    var block = worksBlock.replace(/^\s*/, '').replace(/\s*$/, '');
-    /* 保持与原文件一致的缩进：统一让 works 属性缩进两格 */
-    block = block.replace(/^works:/, '  works:');
-    return before + block + after;
   }
 
   function download(filename, text) {
@@ -772,6 +849,52 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     toast('已下载 ' + pend.length + ' 个图片文件，请放入 ' + COVER_DIR);
   }
 
+  /* ---------------- 写回本地 data.js：长文本真正落地 ----------------
+     优先用浏览器文件选择器直接覆盖 assets/js/data.js；
+     不支持（或用户取消以外的失败）时回退为下载，行为同「导出 data.js」。 */
+  function exportErrors() {
+    var bad = [];
+    works.forEach(function (w) {
+      var e = validate(w);
+      if (e.length) bad.push((w.title || '未命名') + '：' + e[0]);
+    });
+    return bad;
+  }
+
+  function writeBack() {
+    var bad = exportErrors();
+    if (bad.length) {
+      showErrors(bad);
+      toast('有 ' + bad.length + ' 个作品未通过校验');
+      return;
+    }
+    var text = buildDataJs();
+    if (!window.showSaveFilePicker) {
+      download('data.js', text);
+      toast('浏览器不支持直接写回，已下载 data.js，请覆盖 assets/js/data.js');
+      return;
+    }
+    window.showSaveFilePicker({
+      suggestedName: 'data.js',
+      types: [{
+        description: 'JavaScript 数据文件',
+        accept: { 'text/javascript': ['.js'], 'text/plain': ['.js'] }
+      }]
+    }).then(function (handle) {
+      return handle.createWritable().then(function (writable) {
+        return writable.write(text).then(function () { return writable.close(); });
+      });
+    }).then(function () {
+      saveDraft();
+      setDraftBadge(true, '● 已写回 data.js');
+      toast('已写回所选 data.js，长文本已保存');
+    }).catch(function (e) {
+      if (e && e.name === 'AbortError') return;   /* 用户主动取消保存 */
+      download('data.js', text);
+      toast('无法直接写回，已下载 data.js，请覆盖 assets/js/data.js');
+    });
+  }
+
   /* ---------------- 事件绑定 ---------------- */
   function bind() {
     $('btn-new').addEventListener('click', function () {
@@ -781,6 +904,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
       nextId++;
       works.push(w);
       select(w.id);
+      saveDraft();
       $('f-tag').focus();
     });
 
@@ -790,6 +914,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
       if (!window.confirm('确定删除「' + (w.title || '未命名') + '」？此操作不可撤销。')) return;
       works = works.filter(function (x) { return x.id !== w.id; });
       currentId = works.length ? works[0].id : null;
+      saveDraft();
       renderList();
       renderForm();
       toast('已删除');
@@ -801,28 +926,27 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
       var errs = validate(w);
       showErrors(errs);
       if (errs.length) { toast('有 ' + errs.length + ' 处需要修正'); return; }
+      saveDraft();
       renderList();
       refreshOutput();
-      toast('已保存到内存，记得导出配置');
+      toast('已保存（草稿自动存本机），记得写回或导出 data.js');
     });
 
     $('btn-export').addEventListener('click', function () {
-      var bad = [];
-      works.forEach(function (w) {
-        var e = validate(w);
-        if (e.length) bad.push((w.title || '未命名') + '：' + e[0]);
-      });
+      var bad = exportErrors();
       if (bad.length) {
         showErrors(bad);
         toast('有 ' + bad.length + ' 个作品未通过校验');
         return;
       }
-      download('site.config.js', buildConfigJs());
-      toast('已导出配置，请覆盖 assets/js/site.config.js');
+      download('data.js', buildDataJs());
+      toast('已导出 data.js，请覆盖 assets/js/data.js');
     });
 
+    $('btn-write').addEventListener('click', writeBack);
+
     $('btn-copy').addEventListener('click', function () {
-      var text = buildConfigJs();
+      var text = buildDataJs();
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(function () {
           toast('已复制到剪贴板');
@@ -835,8 +959,9 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     });
 
     $('btn-reset').addEventListener('click', function () {
-      if (!window.confirm('撤销全部修改，重新读取 assets/js/site.config.js？')) return;
+      if (!window.confirm('撤销全部修改并清除本机草稿，重新读取 assets/js/data.js？')) return;
       loadData();
+      clearDraft();
       renderList();
       renderForm();
       showErrors([]);
@@ -873,12 +998,23 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
       if (e.dataTransfer && e.dataTransfer.files) addFiles(e.dataTransfer.files);
     });
 
-    /* 表单输入 → 实时同步 */
+    /* 表单输入 → 实时同步到内存 + 自动存草稿（不必点「保存修改」也不丢） */
     ['f-tag', 'f-title', 'f-desc', 'f-link'].forEach(function (id) {
       $(id).addEventListener('input', function () {
         if (id === 'f-desc') $('desc-len').textContent = $('f-desc').value.length;
+        var w = current();
+        if (w) {
+          w.tag = $('f-tag').value.trim();
+          w.title = $('f-title').value.trim();
+          w.desc = $('f-desc').value.trim();
+          w.link = $('f-link').value.trim();
+        }
+        scheduleDraftSave();
       });
     });
+
+    /* 关页面前再落一次，防抖未触发时也不丢长文本 */
+    window.addEventListener('beforeunload', function () { saveDraft(); });
   }
 
   function fallbackCopy(text) {
@@ -892,15 +1028,15 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     var ok = false;
     try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
     document.body.removeChild(ta);
-    toast(ok ? '已复制到剪贴板' : '复制失败，请改用「导出配置」');
+    toast(ok ? '已复制到剪贴板' : '复制失败，请改用「导出 data.js」');
   }
 
   function refreshOutput() {
-    $('output').textContent = buildConfigJs();
+    $('output').textContent = buildDataJs();
   }
 
   /* ---------------- 启动 ---------------- */
-  loadData();
+  if (!loadDraft()) loadData();   /* 有草稿优先恢复，长文本刷新后仍在 */
   bind();
   renderList();
   renderForm();
