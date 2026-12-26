@@ -3,10 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>作品管理器 · 示例作品集</title>
+<!-- {{PLACEHOLDER:BRAND_LOGO}} 与主站一致的浏览器图标 -->
+<link rel="icon" href="../assets/images/favicon.png" type="image/png">
+<title>作品管理器 · 示例站点</title>
+<!-- {{PLACEHOLDER:SITE_NAME}} 工具页标题 -->
 <style>
 /* ============================================================
-   示例作品集 · 本地作品管理器（通用模板）
+   通用作品展示模板 · 本地作品管理器
    与主站同一套设计语言：纸白 / 墨黑 / 朱砂红 / 细线 / 等宽标签
    本工具只读写本地 data.js，不连接任何服务器
    ============================================================ */
@@ -225,12 +228,12 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
   .grid-2 { grid-template-columns: 1fr; }
 }
 </style>
-<!-- 皮肤跟随：与主站共用 localStorage key，进入管理页时套用同一皮肤，避免闪白 -->
+<!-- {{PLACEHOLDER:SKIN_STORAGE_KEY}} 与主站共用 localStorage key，进入管理页时套用同一皮肤，避免闪白 -->
 <script>
   (function () {
     'use strict';
     try {
-      var t = localStorage.getItem('portfolio-skin') || '';
+      var t = localStorage.getItem('site-template-skin') || '';
       var valid = { '': 1, dark: 1, navy: 1, bamboo: 1 };
       if (valid[t]) document.documentElement.setAttribute('data-theme', t);
     } catch (e) {}
@@ -241,7 +244,7 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 
 <div class="topbar">
   <h1>作品管理器</h1>
-  <p class="tagline">示例作品集 · LOCAL ADMIN</p>
+  <p class="tagline">示例站点 · LOCAL ADMIN</p>
   <span class="spacer"></span>
   <span class="draft-badge" id="draft-badge" hidden>● 草稿已自动保存</span>
   <button class="btn" id="btn-reset" type="button">撤销全部修改</button>
@@ -274,13 +277,13 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 
     <div class="field">
       <label for="f-tag">分类标签</label>
-      <input type="text" id="f-tag" maxlength="12" placeholder="如：Web应用 / 桌面应用 / 内容创作流水线">
+      <input type="text" id="f-tag" maxlength="12" placeholder="如：Web应用 / 桌面工具 / 内容创作">
       <p class="hint">用于作品卡片的靛青标签，同时决定程序化封面的母题样式。</p>
     </div>
 
     <div class="field">
       <label for="f-title">作品名称</label>
-      <input type="text" id="f-title" maxlength="40" placeholder="如：示例项目 · 任务看板">
+      <input type="text" id="f-title" maxlength="40" placeholder="如：示例项目 01 · Web 应用">
     </div>
 
     <div class="field">
@@ -290,8 +293,8 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     </div>
 
     <div class="field">
-      <label for="f-link">源码 / 详情链接</label>
-      <input type="text" id="f-link" placeholder="https://example.com/… 或留空">
+      <label for="f-link">详情 / 源码链接</label>
+      <input type="text" id="f-link" placeholder="https://example.com/... 或留空">
       <p class="hint">留空则卡片显示为「作品链接 →」但不跳转。</p>
     </div>
 
@@ -329,7 +332,8 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="../assets/js/data.js?v=1"></script>
+<!-- {{PLACEHOLDER:ASSET_VERSION}} 与主站版本号保持一致 -->
+<script src="../assets/js/data.js?v=1.0.0"></script>
 <script>
 (function () {
   'use strict';
@@ -338,10 +342,12 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
   var MAX_COVERS = 8;
   var MAX_FILE_BYTES = 300 * 1024;      /* 单张图片上限 300KB */
   var ALLOWED_EXT = ['png', 'jpg', 'jpeg', 'webp', 'gif'];
+  /* {{PLACEHOLDER:COVER_ASSETS}} 封面目录：存放示例/真实封面图，与 data.js 路径一致 */
   var COVER_DIR = 'assets/covers/';
 
   var LABEL_MAX = 12, TITLE_MAX = 40, ALT_MAX = 40;
-  var DRAFT_KEY = 'portfolio-admin-draft-v1';   /* 本机草稿，刷新不丢 */
+  /* {{PLACEHOLDER:ADMIN_DRAFT_KEY}} 本机草稿键名，刷新不丢 */
+  var DRAFT_KEY = 'site-template-admin-draft-v1';
 
   /* ---------------- 状态 ---------------- */
   var works = [];          /* 当前编辑中的作品列表（深拷贝自 data.js） */
@@ -760,13 +766,13 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
   }
 
   function buildDataJs() {
+    /* {{PLACEHOLDER:CONTACT_EMAIL}} 导出文件时的邮箱兜底值，须与主站一致 */
     var lines = [];
-    lines.push('/* 示例作品集 · 网站数据（通用模板）');
+    lines.push('/* 通用作品展示模板 · 站点数据');
     lines.push('   维护方式：只改本文件；刷新页面即可看到更新。');
     lines.push(' */');
     lines.push('window.SITE_DATA = {');
     lines.push('  contactEmail: "' + ((window.SITE_DATA && window.SITE_DATA.contactEmail) || 'hello@example.com') + '",');
-    lines.push('  contactWechat: "' + ((window.SITE_DATA && window.SITE_DATA.contactWechat) || 'your-wechat-id') + '",');
     lines.push('  /* 作品列表');
     lines.push('     字段说明：');
     lines.push('       tag   —— 分类标签，如「网站」「小程序」「工具」');
@@ -783,8 +789,8 @@ h1, h2, h3 { font-family: var(--font-serif); color: var(--ink); }
     lines.push('       title: "作品名称",');
     lines.push('       desc: "介绍这个作品做了什么、解决什么问题（不限字数）。",');
     lines.push('       link: "#",');
-    lines.push('       cover: "assets/covers/xxx.webp",');
-    lines.push('       covers: ["assets/covers/xxx.webp", "assets/covers/yyy.webp"],');
+    lines.push('       cover: "assets/covers/sample-01.webp",');
+    lines.push('       covers: ["assets/covers/sample-01.webp", "assets/covers/sample-02.webp"],');
     lines.push('       coverAlt: "作品名称 界面截图"');
     lines.push('     }');
     lines.push('  */');

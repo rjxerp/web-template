@@ -3,31 +3,38 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- TEMPLATE {{SITE_NAME}}：站点名称，替换下方 title / og:site_name / brand 中的示例值 -->
-  <title>示例作品集 · 作品展示</title>
-    <!-- TEMPLATE {{SITE_DESC}}：站点简介，替换下方 description 与 og:description -->
-  <meta name="description" content="示例作品集 —— 一个纯静态、零依赖的作品展示网站模板。">
+  <!-- {{PLACEHOLDER:SITE_TITLE}} 页面标题；{{PLACEHOLDER:SITE_DESCRIPTION}} 搜索摘要 -->
+  <title>示例站点 · 作品展示</title>
+  <meta name="description" content="示例站点 —— 作品与项目展示模板，纯静态、零依赖、可直接部署。">
   <!-- 社交分享：微信/朋友圈/X/微博 抓这些字段生成预览卡；og:image 用 PNG 保证兼容性 -->
+  <!-- {{PLACEHOLDER:SITE_NAME}} 站点名称；{{PLACEHOLDER:SITE_URL}} 部署后的绝对地址；{{PLACEHOLDER:OG_IMAGE}} 分享图绝对地址 -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="示例作品集">
-  <meta property="og:title" content="示例作品集 · 作品展示">
-  <meta property="og:description" content="作品展示——纯静态、零依赖、本地可运行。">
-  <meta property="og:image" content="https://example.com/assets/logo.png">
-    <!-- TEMPLATE {{PUBLISH_URL}}：发布后替换为你的站点地址 -->
+  <meta property="og:site_name" content="示例站点">
+  <meta property="og:title" content="示例站点 · 作品展示">
+  <meta property="og:description" content="作品与项目展示模板——纯静态、零依赖、本地可运行。">
+  <meta property="og:image" content="https://example.com/assets/images/logo.png">
   <meta property="og:url" content="https://example.com/">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://example.com/">
-  <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/css/style.css?v=1">
+  <!-- {{PLACEHOLDER:BRAND_LOGO}} 浏览器图标与品牌图标路径 -->
+  <link rel="icon" href="assets/images/favicon.png" type="image/png">
+  <!-- {{PLACEHOLDER:ASSET_VERSION}} 更新静态文件后修改版本号以强制刷新缓存 -->
+  <link rel="stylesheet" href="assets/css/style.css?v=1.0.0">
   <!-- 皮肤首屏脚本：在 body 解析前套用已保存主题，避免刷新时先白后暗的闪烁 -->
+  <!-- {{PLACEHOLDER:SKIN_STORAGE_KEY}} 皮肤持久化键名，须与下方皮肤脚本及工具页保持一致 -->
+  <!-- {{PLACEHOLDER:TEMPLATE_VERSION}} 模板版本 v1.0.0 -->
   <script>
     (function () {
       'use strict';
       try {
-        var t = localStorage.getItem('portfolio-skin') || '';
+        var t = localStorage.getItem('site-template-skin');
         var valid = { '': 1, dark: 1, navy: 1, bamboo: 1 };
-        if (valid[t]) document.documentElement.setAttribute('data-theme', t);
-      } catch (e) { /* 隐私模式下 localStorage 不可用，保持默认皮肤 */ }
+        /* 未指定或存有无效值时默认「墨夜 · 深灰」；空串表示用户主动选「纸白 · 朱砂」 */
+        if (!Object.prototype.hasOwnProperty.call(valid, t)) t = 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) { /* 隐私模式下 localStorage 不可用，仍默认「墨夜 · 深灰」 */
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
     })();
   </script>
 </head>
@@ -35,10 +42,10 @@
   <a class="skip-link" href="#works">跳到作品列表</a>
   <header class="site-header">
     <div class="wrap header-inner">
-      <!-- TEMPLATE {{SITE_NAME}}：品牌名与 Logo 替换为你的站点信息 -->
-      <a class="brand" href="#top" aria-label="示例作品集首页">
-        <img src="assets/logo-small.png" alt="示例作品集 Logo" class="brand-logo" width="42" height="42">
-        <span class="brand-name">示例作品集</span>
+      <!-- {{PLACEHOLDER:SITE_NAME}} 品牌名称与 Logo 替换处 -->
+      <a class="brand" href="#top" aria-label="示例站点首页">
+        <img src="assets/images/logo-small.png" alt="示例站点 Logo" class="brand-logo" width="42" height="42">
+        <span class="brand-name">示例站点</span>
       </a>
       <nav class="nav" aria-label="主导航">
         <a href="#works">作品</a>
@@ -52,14 +59,15 @@
     <section class="hero">
       <div class="wrap hero-inner">
         <div class="hero-lead">
-          <p class="eyebrow">Web · 工具 · 效率</p>
-          <h1>把想法<br>变成能用的东西
+          <!-- {{PLACEHOLDER:HERO_EYEBROW}} 眉题；{{PLACEHOLDER:HERO_TITLE}} 主标题；{{PLACEHOLDER:HERO_DESC}} 简介 -->
+          <p class="eyebrow">项目展示 · 作品索引</p>
+          <h1>把想法<br>做成能用的作品
             <!-- 手绘波浪线，呼应 Logo 笔触；纯装饰，对辅助技术隐藏 -->
             <svg class="scribble" viewBox="0 0 360 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
               <path d="M2 9 C 60 3, 110 13, 168 7 S 280 12, 358 5" />
             </svg>
           </h1>
-          <p class="hero-desc">这里是示例作品集的作品展示页。模板内置搜索筛选、分类标签、多图预览与皮肤切换，全部由原生 HTML/CSS/JS 实现——替换为你的内容即可上线。</p>
+          <p class="hero-desc">这里是「示例站点」的作品集。本页为通用静态展示模板，文案、图片与链接均为示例内容，二次开发时按源码中的占位符标注替换即可。</p>
           <a class="btn" href="#works">查看作品 <span class="arrow" aria-hidden="true">↓</span></a>
         </div>
         <!-- 作品索引：内容由 data.js 的 works 数组生成，随作品增减自动更新 -->
@@ -75,9 +83,10 @@
 
     <section id="works" class="section">
       <div class="wrap">
+        <!-- {{PLACEHOLDER:WORKS_SECTION_COPY}} 作品区标题与说明 -->
         <div class="section-head reveal">
           <h2>作品展示</h2>
-          <p>从想法到可用产品，每个项目都可以附上封面、分类与说明，以及源码或详情链接。</p>
+          <p>从需求到落地，每个项目在此集中呈现，可附详情链接与多张预览图。</p>
         </div>
         <!-- 作品工具条：搜索 + 分类筛选，分类由 data.js 的 tag 自动汇总 -->
         <div class="work-toolbar" id="work-toolbar" hidden>
@@ -95,45 +104,49 @@
 
     <section id="about" class="section section-muted">
       <div class="wrap about-inner">
+        <!-- {{PLACEHOLDER:ABOUT_COPY}} 关于区块标题、副标题、正文全部替换处 -->
         <div class="about-text reveal">
           <div class="section-head">
             <h2>关于</h2>
           </div>
           <p class="lead">把重复的活儿，<span class="dot">交给工具。</span></p>
-          <p class="about-body">你好，这里是示例作品集的作者。本页文案仅用于演示排版：介绍你的背景、正在做的事，以及这个站点为什么存在。</p>
+          <p class="about-body">这里是「示例站点」的自我介绍区域。请替换为本站点或团队的背景、定位与主打方向，保持现有段落与标题层级即可沿用版式。</p>
 
           <h3>从真实需求出发</h3>
-          <p class="about-body">示例段落：说明你的作品是如何从具体问题里长出来的。模板保留了两段正文加小标题的结构，直接替换文字即可，无须调整样式。</p>
+          <p class="about-body">示例段落：说明这些项目解决了什么问题、面向哪些使用场景，以及它们如何把繁琐的手工步骤整理成可复用的流程。</p>
 
-          <h3>持续迭代与分享</h3>
-          <p class="about-body">示例段落：可以写你的工作方式、更新节奏，或者任何想让访客了解的内容。下面这些数字会随数据文件自动更新。</p>
+          <h3>便于继续扩展</h3>
+          <p class="about-body">示例段落：介绍站点的内容组织方式、更新节奏或协作方式。本站为纯静态结构，作品数据集中在数据文件中，增删条目无需改动页面代码。</p>
 
-          <p class="about-body">示例段落：本站所有内容集中在 assets/js/data.js，改完刷新页面即可看到结果。</p>
+          <p class="about-body">下方数据面板中的「公开项目」与「技术方向」由数据文件自动统计；第三项可按需要替换为自定义指标。</p>
         </div>
         <div class="stats reveal">
           <div class="stat"><strong id="stat-works">0</strong><span>公开项目</span></div>
-          <div class="stat"><strong id="stat-tags">0</strong><span>技术方向</span></div>
-          <div class="stat"><strong>100%</strong><span>本地可运行</span></div>
+          <div class="stat"><strong id="stat-tags">0</strong><span>分类方向</span></div>
+          <div class="stat"><strong>0</strong><span>外部依赖</span></div>
         </div>
       </div>
     </section>
 
+    <!-- {{PLACEHOLDER:CONTACT_COPY}} 联系区文案 -->
+    <!-- {{PLACEHOLDER:CONTACT_EMAIL}} 联系邮箱：须与 assets/js/data.js 的 contactEmail 一致 -->
+    <!-- {{PLACEHOLDER:WECHAT_ID}} 社交账号：点击「发微信」按钮复制的值，无需可删去按钮 -->
     <section id="contact" class="section contact">
       <div class="wrap contact-inner reveal">
         <h2>聊聊合作</h2>
-        <p>有想法、有场景，或者只是想交流工具使用经验，都欢迎联系。</p>
+        <p>有合作意向或交流需求，欢迎通过以下方式联系。</p>
         <div class="contact-actions">
-          <!-- TEMPLATE {{CONTACT_EMAIL}} / {{CONTACT_WECHAT}}：实际值在 assets/js/data.js 中配置 -->
           <a class="btn btn-outline" id="contact-link" href="mailto:hello@example.com">发邮件 <span class="arrow" aria-hidden="true">→</span></a>
-          <button class="btn btn-outline" id="wechat-link" type="button" data-wechat="your-wechat-id" aria-label="复制微信号 your-wechat-id">发微信 <span class="arrow" aria-hidden="true">→</span></button>
+          <button class="btn btn-outline" id="wechat-link" type="button" data-wechat="example_wechat" aria-label="复制微信号 example_wechat">发微信 <span class="arrow" aria-hidden="true">→</span></button>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- {{PLACEHOLDER:FOOTER_COPY}} 页脚版权主体 -->
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <span>© <span id="year"></span> 示例作品集</span>
+      <span>© <span id="year"></span> 示例站点</span>
       <a class="to-top" href="#top">返回顶部 <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
@@ -147,7 +160,7 @@
         <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="上一张封面" hidden>&lsaquo;</button>
         <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="下一张封面" hidden>&rsaquo;</button>
       </div>
-      <p class="lightbox-error" id="lightbox-error" hidden>封面图片加载失败，请稍后重试或直接查看源码仓库。</p>
+      <p class="lightbox-error" id="lightbox-error" hidden>封面图片加载失败，请稍后重试或直接查看项目详情链接。</p>
       <div class="lightbox-thumbs" id="lightbox-thumbs" role="tablist" aria-label="封面缩略图" hidden></div>
       <p class="lightbox-count" id="lightbox-count" hidden></p>
       <figcaption id="lightbox-caption"></figcaption>
@@ -183,15 +196,17 @@
   </div>
   <div class="skin-toast" id="skin-toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/data.js?v=1"></script>
-  <script src="assets/js/main.js?v=1"></script>
+  <!-- {{PLACEHOLDER:ASSET_VERSION}} 与上方 CSS 版本号保持一致 -->
+  <script src="assets/js/data.js?v=1.0.0"></script>
+  <script src="assets/js/main.js?v=1.0.0"></script>
   <script>
     (function () {
       'use strict';
-      var STORE = 'portfolio-skin';
-      /* 名称/描述在此；色卡从 style.css 的 --swatch-c1/2 读取，避免两处维护 */
+      /* {{PLACEHOLDER:SKIN_STORAGE_KEY}} 皮肤持久化键名 */
+      var STORE = 'site-template-skin';
+      /* {{PLACEHOLDER:SKIN_LIST}} 皮肤名称/描述在此；色卡从 style.css 的 --swatch-c1/2 读取，避免两处维护 */
       var SKINS = [
-        { id: '',      name: '默认 · 纸白朱砂', desc: 'PAPER / VERMILION' },
+        { id: '',      name: '纸白 · 朱砂', desc: 'PAPER / VERMILION' },
         { id: 'navy',  name: '藏青 · 鎏金',     desc: 'NAVY / GOLD' },
         { id: 'dark',  name: '墨夜 · 深灰',     desc: 'DARK / SLATE' },
         { id: 'bamboo',name: '青竹 · 竹青',     desc: 'BAMBOO / GREEN' }
@@ -203,8 +218,8 @@
         if (id) probe.setAttribute('data-theme', id);
         document.body.appendChild(probe);
         var cs = window.getComputedStyle(probe);
-        var c1 = cs.getPropertyValue('--swatch-c1').trim() || '#FBFAF8';
-        var c2 = cs.getPropertyValue('--swatch-c2').trim() || '#C8322A';
+        var c1 = cs.getPropertyValue('--swatch-c1').trim() || '#FBFAF7';
+        var c2 = cs.getPropertyValue('--swatch-c2').trim() || '#C0392B';
         document.body.removeChild(probe);
         return { c1: c1, c2: c2 };
       }
@@ -288,13 +303,13 @@
       function open() {
         panel.hidden = false;
         fab.setAttribute('aria-expanded', 'true');
-        if (window.aXZModal) { window.aXZModal.lock(); window.aXZModal.hideBg(panel, true); }
+        if (window.siteModal) { window.siteModal.lock(); window.siteModal.hideBg(panel, true); }
         if (buttons.length) buttons[0].focus();
       }
       function close(restoreFocus) {
         panel.hidden = true;
         fab.setAttribute('aria-expanded', 'false');
-        if (window.aXZModal) { window.aXZModal.unlock(); window.aXZModal.hideBg(panel, false); }
+        if (window.siteModal) { window.siteModal.unlock(); window.siteModal.hideBg(panel, false); }
         if (restoreFocus) fab.focus();
       }
       fab.addEventListener('click', function () {
@@ -307,7 +322,7 @@
       document.addEventListener('keydown', function (e) {
         if (panel.hidden) return;
         if (e.key === 'Escape') { e.preventDefault(); close(true); }
-        else if (window.aXZModal) window.aXZModal.trap(e, panel);
+        else if (window.siteModal) window.siteModal.trap(e, panel);
       });
 
       // 首屏脚本已套用 saved 主题，这里只同步 UI 状态，不再写存储

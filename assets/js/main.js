@@ -1,7 +1,9 @@
 /* ============================================================
-   示例作品集 · 渲染与交互（通用模板，不依赖任何框架）
+   通用作品展示模板 · 渲染与交互（不依赖任何框架）
+   {{PLACEHOLDER:MODAL_GLOBAL}} 全局模态工具命名空间 window.siteModal；
+   若与宿主页面其他脚本冲突，可在此连同 index.html 一并改名。
    说明：
-   - 作品仍由 data.js 驱动，维护方式不变
+   - 作品由 assets/js/data.js 驱动，维护方式不变
    - 用 DOM API + textContent 渲染，避免尖括号文案被当成 HTML 标签吞掉
    ============================================================ */
 (function () {
@@ -15,7 +17,7 @@
      - trap：把 Tab 焦点循环限制在当前弹层内
      - hideBg：打开时给背景主体加 aria-hidden，关闭时移除
      ============================================================ */
-  window.aXZModal = {
+  window.siteModal = {
     trap: function (event, modal) {
       if (!modal || event.key !== 'Tab') return;
       var sel = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -102,7 +104,7 @@
     return total > 1 ? base + '（' + (index + 1) + '/' + total + '）' : base;
   }
 
-  /* 简介全文弹窗：与 lightbox 共用 aXZModal 的焦点陷阱/背景隐藏/滚动锁。
+  /* 简介全文弹窗：与 lightbox 共用 siteModal 的焦点陷阱/背景隐藏/滚动锁。
      关闭后卡片简介仍保持原来的 3 行截断状态，不做任何行内展开。 */
   var descModal = document.getElementById('desc-modal');
   var dmTitle = document.getElementById('desc-modal-title');
@@ -116,16 +118,16 @@
     dmTitle.textContent = title || '作品简介';
     dmText.textContent = text || '';
     descModal.hidden = false;
-    window.aXZModal.lock();
-    window.aXZModal.hideBg(descModal, true);
+    window.siteModal.lock();
+    window.siteModal.hideBg(descModal, true);
     if (dmClose) dmClose.focus();
   }
 
   function closeDescModal() {
     if (!descModal || descModal.hidden) return;
     descModal.hidden = true;
-    window.aXZModal.unlock();
-    window.aXZModal.hideBg(descModal, false);
+    window.siteModal.unlock();
+    window.siteModal.hideBg(descModal, false);
     if (dmLastFocus && typeof dmLastFocus.focus === 'function') dmLastFocus.focus();
     dmLastFocus = null;
   }
@@ -138,7 +140,7 @@
     document.addEventListener('keydown', function (e) {
       if (descModal.hidden) return;
       if (e.key === 'Escape') { e.preventDefault(); closeDescModal(); }
-      else window.aXZModal.trap(e, descModal);
+      else window.siteModal.trap(e, descModal);
     });
   }
 
@@ -229,16 +231,16 @@
 
     renderLb();
     lightbox.hidden = false;
-    window.aXZModal.lock();
-    window.aXZModal.hideBg(lightbox, true);
+    window.siteModal.lock();
+    window.siteModal.hideBg(lightbox, true);
     if (lbClose) lbClose.focus();
   }
 
   function closeLightbox() {
     if (!lightbox || lightbox.hidden) return;
     lightbox.hidden = true;
-    window.aXZModal.unlock();
-    window.aXZModal.hideBg(lightbox, false);
+    window.siteModal.unlock();
+    window.siteModal.hideBg(lightbox, false);
     lbImg.src = '';
     lbList = [];
     if (lbThumbs) lbThumbs.textContent = '';
@@ -274,7 +276,7 @@
         e.preventDefault();
         gotoLb(1);
       } else {
-        window.aXZModal.trap(e, lightbox);
+        window.siteModal.trap(e, lightbox);
       }
     });
     if (lbImg) {
@@ -445,7 +447,7 @@
           // 新标签打开：即使外链加载慢，当前页面也不会白屏
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.title = '将在新标签打开作品源码';
+          link.title = '将在新标签打开项目详情';
           link.setAttribute('aria-label', '作品链接：' + (item.title || '未命名项目') + '（在新标签打开）');
         }
         link.appendChild(document.createTextNode('作品链接'));
@@ -674,12 +676,6 @@
   var toast = document.getElementById('copy-toast');
   var toastTimer = null;
 
-  /* 联系账号由 data.js 统一配置：改数据文件即可，无须编辑页面 HTML */
-  if (wechatBtn && data.contactWechat) {
-    wechatBtn.setAttribute('data-wechat', data.contactWechat);
-    wechatBtn.setAttribute('aria-label', '复制微信号 ' + data.contactWechat);
-  }
-
   function showToast(msg) {
     if (!toast) return;
     toast.textContent = msg;
@@ -720,6 +716,23 @@
         });
       } else {
         done(legacyCopy(wechat));
+      }
+    });
+  }
+
+  /* ---------- 2c. 发邮件：复制邮箱并提示，同时保留 mailto: 唤起邮件客户端 ---------- */
+  if (contact) {
+    contact.addEventListener('click', function () {
+      var email = data.contactEmail || '';
+      if (!email) return;
+      /* 不拦截默认行为，由 href="mailto:" 唤起邮件客户端；
+         同步完成复制与提示，避免外部协议跳转中断异步剪贴板回调 */
+      var ok = legacyCopy(email);
+      showToast(ok ? ('邮箱已复制：' + email) : ('邮箱：' + email));
+      if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(email).then(function () {
+          showToast('邮箱已复制：' + email);
+        }, function () {});
       }
     });
   }
